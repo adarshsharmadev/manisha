@@ -419,9 +419,12 @@
     const bgMask = isPhoto ? preprocessPhoto(imgData, sampleSize, sampleSize) : null;
 
     // Map portrait into screen space
-    const portraitBox = Math.min(W * 0.72, H * 0.62);
+    const isPortraitViewport = H > W;
+    const portraitBox = isPortraitViewport
+      ? Math.min(W * 0.84, H * 0.5)
+      : Math.min(W * 0.72, H * 0.62);
     const startX = W * 0.5 - portraitBox * 0.5;
-    const startY = H * 0.08;
+    const startY = isPortraitViewport ? H * 0.14 : H * 0.08;
 
     const step = 5.0; // Hex grid spacing in sample space
     const targets = [];
@@ -482,13 +485,15 @@
   }
 
   /**
-   * Samples dot-matrix text (e.g., AARZOO) below the portrait.
+   * Samples dot-matrix text (e.g., MANISHA) below the portrait.
+   * Dynamically scales font size so it never clips on narrow mobile screens.
    */
   function sampleTextTargets(text, centerY) {
     const clean = (text || "").trim().toUpperCase();
     if (!clean) return [];
 
-    const tw = Math.min(W * 0.75, 520);
+    const spaced = clean.split("").join(" ");
+    const tw = Math.min(W * 0.9, 560);
     const th = 90;
     const off = document.createElement("canvas");
     off.width = tw;
@@ -498,15 +503,22 @@
     tctx.fillStyle = "#000";
     tctx.fillRect(0, 0, tw, th);
 
-    const fontSize = clamp(Math.floor(tw / Math.max(clean.length * 0.85, 4)), 28, 56);
+    let fontSize = clamp(Math.floor(tw / Math.max(clean.length * 1.15, 4)), 14, 54);
     tctx.font = `600 ${fontSize}px "Helvetica Neue", Arial, sans-serif`;
+    const measured = tctx.measureText(spaced).width;
+    if (measured > tw - 16) {
+      fontSize = Math.max(12, Math.floor(fontSize * ((tw - 16) / measured)));
+      tctx.font = `600 ${fontSize}px "Helvetica Neue", Arial, sans-serif`;
+    }
+
     tctx.textAlign = "center";
     tctx.textBaseline = "middle";
     tctx.fillStyle = "#ffffff";
-    tctx.fillText(clean.split("").join(" "), tw / 2, th / 2);
+    tctx.fillText(spaced, tw / 2, th / 2);
 
     const data = tctx.getImageData(0, 0, tw, th).data;
-    const step = 4.5;
+    const step = clamp(fontSize * 0.11, 2.6, 4.5);
+    const dotSize = clamp(fontSize * 0.044, 1.25, 1.85);
     const targets = [];
 
     for (let y = 2; y < th - 2; y += step) {
@@ -517,7 +529,7 @@
             tx: W * 0.5 - tw * 0.5 + x,
             ty: centerY - th * 0.5 + y,
             lum: 0.95,
-            size: 1.85,
+            size: dotSize,
             isText: true,
           });
         }
