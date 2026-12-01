@@ -1,0 +1,90 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #020206;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+}
+
+#skyCanvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+.controls {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(15, 12, 28, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 210, 190, 0.16);
+  opacity: 0.25;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+}
+
+.controls:hover,
+.controls:focus-within {
+  opacity: 1;
+}
+
+.controls button,
+.controls .upload-label {
+  appearance: none;
+  border: 1px solid rgba(255, 214, 194, 0.28);
+  background: rgba(255, 214, 194, 0.12);
+  color: #ffe5d9;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.controls button:hover,
+.controls .upload-label:hover {
+  background: rgba(255, 214, 194, 0.24);
+}
+
+.controls button:active,
+.controls .upload-label:active {
+  transform: scale(0.96);
+}
+
+.controls button.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.controls input[type="text"] {
+  width: 96px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 214, 194, 0.22);
+  color: #ffe5d9;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 999px;
+  outline: none;
+}
+
+.controls input[type="text"]:focus {
+  border-color: rgba(255, 214, 194, 0.6);
+}

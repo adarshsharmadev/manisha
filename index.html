@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drone show</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="skyCanvas"></canvas>
+
+  <div class="controls" id="controls">
+    <button id="replayBtn" title="Replay Drone Show">Replay</button>
+    <input
+      id="nameInput"
+      type="text"
+      maxlength="14"
+      value="MANISHA"
+      placeholder="Name..."
+      aria-label="Dot matrix name"
+    />
+    <label class="upload-label" for="photoInput" title="Use your own portrait photo">
+      Upload Photo
+      <input id="photoInput" type="file" accept="image/*" hidden />
+    </label>
+    <button id="resetPhotoBtn" class="secondary" title="Use default portrait" hidden>
+      Default Photo
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
